@@ -14,9 +14,9 @@ export default function App() {
   const [lang, setLang] = useState(() => {
     try {
       const saved = localStorage.getItem('portfolio_lang');
-      return saved === 'km' || saved === 'en' ? saved : 'en';
+      return saved === 'km' || saved === 'en' ? saved : 'km';
     } catch {
-      return 'en';
+      return 'km';
     }
   });
 

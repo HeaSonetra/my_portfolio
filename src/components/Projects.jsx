@@ -11,6 +11,9 @@ import {
   ArrowRight,
   X,
   GraduationCap,
+  Library,
+  FileText,
+  Info,
 } from 'lucide-react';
 
 const accentStyles = {
@@ -39,18 +42,20 @@ const accentStyles = {
 export default function Projects({ t }) {
   const [policyModal, setPolicyModal] = useState(null);
   const [curriculumOpen, setCurriculumOpen] = useState(false);
+  const [otherResourcesOpen, setOtherResourcesOpen] = useState(false);
 
   useEffect(() => {
-    if (!policyModal && !curriculumOpen) return;
+    if (!policyModal && !curriculumOpen && !otherResourcesOpen) return;
     const onKeyDown = (e) => {
       if (e.key === 'Escape') {
         setPolicyModal(null);
         setCurriculumOpen(false);
+        setOtherResourcesOpen(false);
       }
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [policyModal, curriculumOpen]);
+  }, [policyModal, curriculumOpen, otherResourcesOpen]);
 
   const handleStoreClick = (e, url, project, storeLabel) => {
     if (!url || url.startsWith('#')) {
@@ -65,6 +70,11 @@ export default function Projects({ t }) {
   const handleCurriculumClick = (e) => {
     e.preventDefault();
     setCurriculumOpen(true);
+  };
+
+  const handleOtherResourcesClick = (e) => {
+    e.preventDefault();
+    setOtherResourcesOpen(true);
   };
 
   const handleContactNavigate = () => {
@@ -241,15 +251,27 @@ export default function Projects({ t }) {
                           </a>
                         </>
                       ) : (
-                        <button
-                          type="button"
-                          onClick={handleCurriculumClick}
-                          className="inline-flex items-center gap-2 rounded-xl bg-[#0284C7] px-4 py-2.5 text-xs font-bold text-white transition-all hover:bg-sky-700"
-                        >
-                          <FolderGit2 className="h-4 w-4" />
-                          <span>{t.projects.repoButtonLabel}</span>
-                          <ExternalLink className="h-3.5 w-3.5" />
-                        </button>
+                        <>
+                          <button
+                            type="button"
+                            onClick={handleCurriculumClick}
+                            className="inline-flex items-center gap-2 rounded-xl bg-[#0284C7] px-4 py-2.5 text-xs font-bold text-white transition-all hover:bg-sky-700"
+                          >
+                            <BookOpen className="h-4 w-4" />
+                            <span>{t.projects.repoButtonLabel}</span>
+                            <ExternalLink className="h-3.5 w-3.5" />
+                          </button>
+
+                          <button
+                            type="button"
+                            onClick={handleOtherResourcesClick}
+                            className="inline-flex items-center gap-2 rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-xs font-bold text-[#0F172A] transition-all hover:border-[#0284C7] hover:text-[#0284C7] dark:border-slate-700 dark:bg-slate-800 dark:text-white dark:hover:border-sky-400 dark:hover:text-sky-300"
+                          >
+                            <FolderGit2 className="h-4 w-4 text-[#0284C7] dark:text-sky-400" />
+                            <span>{t.projects.otherResourcesButtonLabel}</span>
+                            <ExternalLink className="h-3.5 w-3.5" />
+                          </button>
+                        </>
                       )}
                     </div>
                   </div>
@@ -413,6 +435,12 @@ export default function Projects({ t }) {
               ))}
             </div>
 
+            {/* Official Credit Notice */}
+            <div className="mt-4 flex items-start gap-2.5 rounded-2xl border border-sky-200/80 bg-sky-50/90 p-3.5 text-xs leading-relaxed text-sky-950 dark:border-sky-800/60 dark:bg-sky-950/40 dark:text-sky-100">
+              <Info className="mt-0.5 h-4 w-4 shrink-0 text-[#0284C7] dark:text-sky-400" />
+              <span>{t.projects.curriculumModal.creditNote}</span>
+            </div>
+
             {/* Footer */}
             <div className="mt-5 flex justify-end">
               <button
@@ -421,6 +449,109 @@ export default function Projects({ t }) {
                 className="inline-flex items-center justify-center rounded-xl border border-slate-300 bg-white px-4 py-2 text-xs font-bold text-[#334155] transition-colors hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700"
               >
                 {t.projects.curriculumModal.closeBtn}
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Other Official Education Resources Modal */}
+      {otherResourcesOpen && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="other-resources-modal-title"
+          onClick={() => setOtherResourcesOpen(false)}
+          className="fixed inset-0 z-50 flex items-center justify-center bg-[#0F172A]/65 p-4 backdrop-blur-sm animate-fade-up"
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="relative w-full max-w-xl overflow-hidden rounded-3xl border border-slate-200 bg-white p-6 shadow-2xl sm:p-7 dark:border-slate-800 dark:bg-slate-900"
+          >
+            {/* Close Button */}
+            <button
+              type="button"
+              onClick={() => setOtherResourcesOpen(false)}
+              aria-label={t.projects.otherResourcesModal.closeBtn}
+              className="absolute top-4 right-4 inline-flex h-8 w-8 items-center justify-center rounded-full text-slate-400 transition-colors hover:bg-slate-100 hover:text-slate-700 dark:hover:bg-slate-800 dark:hover:text-slate-200"
+            >
+              <X className="h-4 w-4" />
+            </button>
+
+            {/* Header */}
+            <div className="flex items-center gap-3">
+              <span className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-[#0284C7]/12 text-[#0284C7] ring-1 ring-[#0284C7]/25 dark:bg-sky-500/15 dark:text-sky-400">
+                <Library className="h-6 w-6" />
+              </span>
+              <div>
+                <span className="inline-block rounded-full bg-[#0284C7]/12 px-2.5 py-0.5 text-[11px] font-bold text-[#0284C7] dark:bg-sky-500/15 dark:text-sky-300">
+                  {t.projects.otherResourcesModal.badge}
+                </span>
+              </div>
+            </div>
+
+            <h3
+              id="other-resources-modal-title"
+              className="mt-4 text-lg font-extrabold text-[#0F172A] sm:text-xl dark:text-white"
+            >
+              {t.projects.otherResourcesModal.title}
+            </h3>
+
+            <p className="mt-2 text-sm leading-relaxed text-[#334155] dark:text-slate-300">
+              {t.projects.otherResourcesModal.description}
+            </p>
+
+            {/* 2 Official Portal Options */}
+            <div className="mt-5 grid gap-3.5">
+              {t.projects.otherResourcesModal.options.map((opt) => {
+                const isSala = opt.id === 'sala-digital';
+                const OptionIcon = isSala ? BookOpen : FileText;
+
+                return (
+                  <a
+                    key={opt.id}
+                    href={opt.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={() => setOtherResourcesOpen(false)}
+                    className="group/opt flex items-start justify-between gap-4 rounded-2xl border border-slate-200 bg-slate-50/80 p-4 transition-all hover:-translate-y-0.5 hover:border-[#0284C7] hover:bg-white hover:shadow-md dark:border-slate-800 dark:bg-slate-800/60 dark:hover:border-sky-400 dark:hover:bg-slate-800"
+                  >
+                    <div className="flex items-start gap-3.5">
+                      <span className="mt-0.5 inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#0F172A] text-white transition-colors group-hover/opt:bg-[#0284C7] dark:bg-[#0284C7] dark:group-hover/opt:bg-sky-500">
+                        <OptionIcon className="h-5 w-5" />
+                      </span>
+                      <div>
+                        <div className="text-sm font-extrabold text-[#0F172A] sm:text-base dark:text-white">
+                          {opt.title}
+                        </div>
+                        <div className="mt-0.5 text-[11px] font-bold text-[#0284C7] dark:text-sky-400">
+                          {opt.subtitle}
+                        </div>
+                        <p className="mt-1.5 text-xs leading-relaxed text-[#334155] dark:text-slate-300">
+                          {opt.description}
+                        </p>
+                      </div>
+                    </div>
+                    <ExternalLink className="mt-1 h-4 w-4 shrink-0 text-slate-400 transition-colors group-hover/opt:text-[#0284C7] dark:group-hover/opt:text-sky-400" />
+                  </a>
+                );
+              })}
+            </div>
+
+            {/* Official Credit Disclaimer */}
+            <div className="mt-4 flex items-start gap-2.5 rounded-2xl border border-amber-200/80 bg-amber-50/90 p-3.5 text-xs leading-relaxed text-amber-950 dark:border-amber-500/30 dark:bg-amber-950/35 dark:text-amber-100">
+              <Info className="mt-0.5 h-4 w-4 shrink-0 text-amber-600 dark:text-amber-400" />
+              <span>{t.projects.otherResourcesModal.creditNote}</span>
+            </div>
+
+            {/* Footer */}
+            <div className="mt-5 flex justify-end">
+              <button
+                type="button"
+                onClick={() => setOtherResourcesOpen(false)}
+                className="inline-flex items-center justify-center rounded-xl border border-slate-300 bg-white px-4 py-2 text-xs font-bold text-[#334155] transition-colors hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700"
+              >
+                {t.projects.otherResourcesModal.closeBtn}
               </button>
             </div>
           </div>

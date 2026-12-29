@@ -207,7 +207,8 @@ export const translations = {
       repoBadge: 'Education & Open Resources',
       appStoreLabel: 'App Store',
       playStoreLabel: 'Google Play',
-      repoButtonLabel: 'Explore Curriculum',
+      repoButtonLabel: 'View ICT Textbooks',
+      otherResourcesButtonLabel: 'Other Resources',
       previewLabel: 'App Interface Preview',
       items: [
         {
@@ -309,6 +310,8 @@ export const translations = {
         title: 'Select Grade Level to View ICT Textbook',
         description:
           'Choose a secondary grade level below to open the official ICT Core Textbook on the Sala MoEYS Digital Library.',
+        creditNote:
+          'Credit & Notice: These links open official Ministry of Education, Youth and Sport (MoEYS) platforms—not our own website. We share them purely as helpful educational references with full credit to the official owners.',
         openLabel: 'Open Textbook',
         closeBtn: 'Close',
         grades: [
@@ -347,6 +350,34 @@ export const translations = {
             label: 'Grade 12',
             level: 'High School · ICT Core',
             url: 'https://sala.moeys.gov.kh/kh/library/00002975',
+          },
+        ],
+      },
+      otherResourcesModal: {
+        badge: 'Official Education Portals',
+        title: 'Explore Textbooks & Teacher Resources',
+        description:
+          'Select one of the official Ministry of Education platforms below for general textbooks, lesson plans, and teaching materials.',
+        creditNote:
+          'Notice & Credit: These websites are official third-party government education platforms, not our personal website. We only share these links for convenience with full credit to their official owners (MoEYS Cambodia).',
+        openLabel: 'Visit Website',
+        closeBtn: 'Close',
+        options: [
+          {
+            id: 'sala-digital',
+            title: 'Core Textbooks (Sala Digital)',
+            subtitle: 'sala.moeys.gov.kh/kh',
+            description:
+              'Enter the Sala Digital platform to browse official core textbooks across subjects and grade levels.',
+            url: 'https://sala.moeys.gov.kh/kh',
+          },
+          {
+            id: 'guru-duraseksa',
+            title: 'Lesson Plans & Teacher Resources',
+            subtitle: 'guru.duraseksa.gov.kh',
+            description:
+              'Access official Duraseksa Guru lesson plans, teaching guides, and educator reference documents.',
+            url: 'https://guru.duraseksa.gov.kh/',
           },
         ],
       },
@@ -685,7 +716,8 @@ export const translations = {
       repoBadge: 'ឯកសារអប់រំ និងការបង្រៀន',
       appStoreLabel: 'App Store',
       playStoreLabel: 'Google Play',
-      repoButtonLabel: 'មើលឯកសារមេរៀន',
+      repoButtonLabel: 'មើលសៀវភៅ ICT',
+      otherResourcesButtonLabel: 'មើលឯកសារផ្សេងៗ',
       previewLabel: 'រូបភាពគំរូកម្មវិធី',
       items: [
         {
@@ -787,6 +819,8 @@ export const translations = {
         title: 'សូមជ្រើសរើសកម្រិតថ្នាក់ដើម្បីមើលឯកសារ',
         description:
           'ជ្រើសរើសកម្រិតថ្នាក់ខាងក្រោម ដើម្បីបើកអានសៀវភៅគោលមុខវិជ្ជាព័ត៌មានវិទ្យា (ICT) ពីបណ្ណាល័យឌីជីថលក្រសួងអប់រំ យុវជន និងកីឡា។',
+        creditNote:
+          'បញ្ជាក់ និងការផ្តល់កិត្តិយស (Credit)៖ គេហទំព័រទាំងនេះជាគេហទំព័រផ្លូវការរបស់ក្រសួងអប់រំ យុវជន និងកីឡា មិនមែនជាគេហទំព័ររបស់យើងផ្ទាល់ទេ — យើងគ្រាន់តែចែករំលែកតំណភ្ជាប់ដើម្បីងាយស្រួលដល់សិស្ស និងគ្រូបង្រៀនប៉ុណ្ណោះ។',
         openLabel: 'បើកមើលឯកសារ',
         closeBtn: 'បិទ',
         grades: [
@@ -825,6 +859,34 @@ export const translations = {
             label: 'ថ្នាក់ទី ១២',
             level: 'វិទ្យាល័យ · សៀវភៅគោល ICT',
             url: 'https://sala.moeys.gov.kh/kh/library/00002975',
+          },
+        ],
+      },
+      otherResourcesModal: {
+        badge: 'គេហទំព័រផ្លូវការសម្រាប់ការសិក្សា និងបង្រៀន',
+        title: 'ជ្រើសរើសប្រភពឯកសារសិក្សា និងបង្រៀន',
+        description:
+          'សូមជ្រើសរើសជម្រើសណាមួយខាងក្រោម ដើម្បីចូលទៅមើលសៀវភៅគោល កិច្ចតែងការ និងឯកសារផ្សេងៗសម្រាប់គ្រូបង្រៀន។',
+        creditNote:
+          'បញ្ជាក់ និងការផ្តល់កិត្តិយស (Credit)៖ គេហទំព័រទាំងនេះជាគេហទំព័រផ្លូវការ មិនមែនជាគេហទំព័ររបស់យើងផ្ទាល់ទេ យើងគ្រាន់តែចែករំលែកតំណភ្ជាប់ដោយផ្តល់កិត្តិយសជូនម្ចាស់ដើម (ក្រសួងអប់រំ យុវជន និងកីឡា)។',
+        openLabel: 'ចូលទៅកាន់គេហទំព័រ',
+        closeBtn: 'បិទ',
+        options: [
+          {
+            id: 'sala-digital',
+            title: 'មើលសៀវភៅគោល (ចូលសាលាឌីជីថល)',
+            subtitle: 'sala.moeys.gov.kh/kh',
+            description:
+              'ចូលទៅកាន់សាលាឌីជីថល ដើម្បីស្វែងរក និងអានសៀវភៅគោលគ្រប់មុខវិជ្ជា និងគ្រប់កម្រិតថ្នាក់។',
+            url: 'https://sala.moeys.gov.kh/kh',
+          },
+          {
+            id: 'guru-duraseksa',
+            title: 'កិច្ចតែងការ និងឯកសារផ្សេងសម្រាប់គ្រូបង្រៀន',
+            subtitle: 'guru.duraseksa.gov.kh',
+            description:
+              'ចូលទៅកាន់ Duraseksa Guru សម្រាប់កិច្ចតែងការបង្រៀន និងឯកសារជំនួយផ្សេងៗសម្រាប់គ្រូបង្រៀន។',
+            url: 'https://guru.duraseksa.gov.kh/',
           },
         ],
       },
